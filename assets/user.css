@@ -1,688 +1,723 @@
 .asset-icon {
-  display: inline-block;
-  flex-shrink: 0;
-  background-color: var(--asset-color, var(--color-primary));
-  -webkit-mask: var(--asset-icon) center / contain no-repeat;
-  mask: var(--asset-icon) center / contain no-repeat;
+	display: inline-block;
+	flex-shrink: 0;
+	background-color: var(--asset-color, var(--color-primary));
+	-webkit-mask: var(--asset-icon) center / contain no-repeat;
+	mask: var(--asset-icon) center / contain no-repeat;
 }
 
 .widget-error-icon,
 .server-icon {
-  width: 3rem;
-  height: 3rem;
+	width: 3rem;
+	height: 3rem;
 }
 
 .indexer-status-icon {
-  display: block;
-  width: 20px;
-  height: 20px;
+	display: block;
+	width: 20px;
+	height: 20px;
 }
 
 .docker-container {
-  --description-tooltip-left: 1.35rem;
-  --description-tooltip-translate-x: -50%;
-  --description-tooltip-edge-offset: var(
-    --widget-content-horizontal-padding,
-    var(--content-bounds-padding, 0.8rem)
-  );
-  position: relative;
-  display: grid;
-  grid-template-columns: 2.7rem minmax(0, 1fr) auto;
-  column-gap: 1.5rem;
-  row-gap: 0.2rem;
+	--description-tooltip-left: 1.35rem;
+	--description-tooltip-translate-x: -50%;
+	--description-tooltip-edge-offset: var(
+		--widget-content-horizontal-padding,
+		var(--content-bounds-padding, 0.8rem)
+	);
+	position: relative;
+	display: grid;
+	grid-template-columns: 2.7rem minmax(0, 1fr) auto;
+	column-gap: 1.5rem;
+	row-gap: 0.2rem;
 }
 
 .dynamic-columns > .docker-container {
-  --description-tooltip-left: calc(var(--widget-content-horizontal-padding) + 1.35rem);
+	--description-tooltip-left: calc(
+		var(--widget-content-horizontal-padding) +
+		1.35rem
+	);
 }
 
 .dynamic-columns > .docker-container:first-child {
-  --description-tooltip-left: 1.35rem;
+	--description-tooltip-left: 1.35rem;
 }
 
 @container widget (max-width: 599px) {
-  .dynamic-columns > .docker-container {
-    --description-tooltip-left: 1.35rem;
-    --description-tooltip-translate-x: max(
-      -50%,
-      calc(-1 * var(--description-tooltip-left) - var(--description-tooltip-edge-offset))
-    );
-  }
+	.dynamic-columns > .docker-container {
+		--description-tooltip-left: 1.35rem;
+		--description-tooltip-translate-x: max(
+			-50%,
+			calc(
+				-1 *
+				var(--description-tooltip-left) -
+				var(--description-tooltip-edge-offset)
+			)
+		);
+	}
 }
 
 @container widget (min-width: 600px) and (max-width: 849px) {
-  .dynamic-columns > .docker-container:nth-child(2n + 1) {
-    --description-tooltip-left: 1.35rem;
-  }
+	.dynamic-columns > .docker-container:nth-child(2n + 1) {
+		--description-tooltip-left: 1.35rem;
+	}
 }
 
 @container widget (min-width: 850px) and (max-width: 1249px) {
-  .dynamic-columns > .docker-container:nth-child(3n + 1) {
-    --description-tooltip-left: 1.35rem;
-  }
+	.dynamic-columns > .docker-container:nth-child(3n + 1) {
+		--description-tooltip-left: 1.35rem;
+	}
 }
 
 @container widget (min-width: 1250px) and (max-width: 1499px) {
-  .dynamic-columns > .docker-container:nth-child(4n + 1) {
-    --description-tooltip-left: 1.35rem;
-  }
+	.dynamic-columns > .docker-container:nth-child(4n + 1) {
+		--description-tooltip-left: 1.35rem;
+	}
 }
 
 @container widget (min-width: 1500px) {
-  .dynamic-columns > .docker-container:nth-child(5n + 1) {
-    --description-tooltip-left: 1.35rem;
-  }
+	.dynamic-columns > .docker-container:nth-child(5n + 1) {
+		--description-tooltip-left: 1.35rem;
+	}
 }
 
 .docker-container > .shrink-0:first-child {
-  grid-column: 1;
-  grid-row: 1 / 3;
-  align-self: center;
-  cursor: help;
+	grid-column: 1;
+	grid-row: 1 / 3;
+	align-self: center;
+	cursor: help;
 }
 
 .docker-container > .min-width-0.grow {
-  display: contents;
+	display: contents;
 }
 
 .docker-container > .min-width-0.grow > :first-child {
-  grid-column: 2;
-  grid-row: 1;
+	grid-column: 2;
+	grid-row: 1;
 }
 
 .docker-container > .min-width-0.grow > :nth-child(2) {
-  position: absolute;
-  bottom: calc(100% + 0.8rem);
-  left: var(--description-tooltip-left);
-  z-index: 21;
-  width: max-content;
-  max-width: min(26rem, calc(100vw - 1.6rem));
-  padding: 0.6rem 0.8rem;
-  overflow: visible;
-  border: 1px solid var(--color-popover-border);
-  border-radius: var(--border-radius);
-  background: var(--color-popover-background);
-  color: var(--color-text-highlight);
-  font-size: 1.2rem;
-  line-height: 1.35;
-  white-space: normal;
-  box-shadow: 0 0.8rem 2rem hsl(0 0% 0% / 0.25);
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(var(--description-tooltip-translate-x), 0.8rem);
+	position: absolute;
+	bottom: calc(100% + 0.8rem);
+	left: var(--description-tooltip-left);
+	z-index: 21;
+	width: max-content;
+	max-width: min(26rem, calc(100vw - 1.6rem));
+	padding: 0.6rem 0.8rem;
+	overflow: visible;
+	border: 1px solid var(--color-popover-border);
+	border-radius: var(--border-radius);
+	background: var(--color-popover-background);
+	color: var(--color-text-highlight);
+	font-size: 1.2rem;
+	line-height: 1.35;
+	white-space: normal;
+	box-shadow: 0 0.8rem 2rem hsl(0 0% 0% / 0.25);
+	opacity: 0;
+	pointer-events: none;
+	transform: translate(var(--description-tooltip-translate-x), 0.8rem);
 }
 
 .docker-container::before {
-  position: absolute;
-  bottom: calc(100% + 0.8rem - 5px);
-  left: var(--description-tooltip-left);
-  z-index: 22;
-  width: 10px;
-  height: 10px;
-  border-top: 1px solid var(--color-popover-border);
-  border-left: 1px solid var(--color-popover-border);
-  border-top-left-radius: 2px;
-  background: var(--color-popover-background);
-  content: "";
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, 0.8rem) rotate(-135deg);
+	position: absolute;
+	bottom: calc(100% + 0.8rem - 5px);
+	left: var(--description-tooltip-left);
+	z-index: 22;
+	width: 10px;
+	height: 10px;
+	border-top: 1px solid var(--color-popover-border);
+	border-left: 1px solid var(--color-popover-border);
+	border-top-left-radius: 2px;
+	background: var(--color-popover-background);
+	content: "";
+	opacity: 0;
+	pointer-events: none;
+	transform: translate(-50%, 0.8rem) rotate(-135deg);
 }
 
 .docker-container:has(> .shrink-0:first-child.popover-active)::before {
-  opacity: 1;
-  transform: translate(-50%, 0) rotate(-135deg);
-  animation: dockerDescriptionArrowEntrance 0.3s backwards cubic-bezier(0.16, 1, 0.3, 1);
+	opacity: 1;
+	transform: translate(-50%, 0) rotate(-135deg);
+	animation: dockerDescriptionArrowEntrance 0.3s backwards
+		cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.docker-container:has(> .shrink-0:first-child.popover-active) > .min-width-0.grow > :nth-child(2) {
-  opacity: 1;
-  transform: translate(var(--description-tooltip-translate-x), 0);
-  animation: dockerDescriptionEntrance 0.3s backwards cubic-bezier(0.16, 1, 0.3, 1);
+.docker-container:has(> .shrink-0:first-child.popover-active)
+	> .min-width-0.grow
+	> :nth-child(2) {
+	opacity: 1;
+	transform: translate(var(--description-tooltip-translate-x), 0);
+	animation: dockerDescriptionEntrance 0.3s backwards
+		cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-body:has(.docker-container > .shrink-0:first-child.popover-active) > .popover-container {
-  display: none !important;
+body:has(.docker-container > .shrink-0:first-child.popover-active)
+	> .popover-container {
+	display: none !important;
 }
 
 .docker-container > .margin-left-auto {
-  grid-column: 3;
-  grid-row: 1 / 3;
-  align-self: center;
+	grid-column: 3;
+	grid-row: 1 / 3;
+	align-self: center;
 }
 
 .docker-container > .visually-hidden {
-  position: static;
-  grid-column: 2;
-  grid-row: 2;
-  width: auto;
-  min-width: 0;
-  height: auto;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  clip-path: none;
+	position: static;
+	grid-column: 2;
+	grid-row: 2;
+	width: auto;
+	min-width: 0;
+	height: auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	clip-path: none;
 }
 
 .docker-container > .visually-hidden::before {
-  content: attr(aria-label);
+	content: attr(aria-label);
 }
 
 @keyframes dockerDescriptionEntrance {
-  from {
-    opacity: 0;
-    transform: translate(var(--description-tooltip-translate-x), 0.8rem);
-  }
+	from {
+		opacity: 0;
+		transform: translate(var(--description-tooltip-translate-x), 0.8rem);
+	}
 }
 
 @keyframes dockerDescriptionArrowEntrance {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 0.8rem) rotate(-135deg);
-  }
+	from {
+		opacity: 0;
+		transform: translate(-50%, 0.8rem) rotate(-135deg);
+	}
 }
 
-.docker-container:has(.docker-container-icon[src$="?completed"]) .docker-container-status-icon {
-  display: none;
+.docker-container:has(.docker-container-icon[src$="?completed"])
+	.docker-container-status-icon {
+	display: none;
 }
 
-.docker-container:has(.docker-container-icon[src$="?completed"]) > .margin-left-auto::after {
-  display: block;
-  width: 2rem;
-  height: 2rem;
-  background: hsl(34, 95%, 55%);
-  content: "";
-  mask: url("/assets/icons/status/check.svg") center / contain no-repeat;
-  -webkit-mask: url("/assets/icons/status/check.svg") center / contain no-repeat;
+.docker-container:has(.docker-container-icon[src$="?completed"])
+	> .margin-left-auto::after {
+	display: block;
+	width: 2rem;
+	height: 2rem;
+	background: hsl(34, 95%, 55%);
+	content: "";
+	mask: url("/assets/icons/status/check.svg") center / contain no-repeat;
+	-webkit-mask:
+		url("/assets/icons/status/check.svg") center / contain no-repeat;
 }
 
 .server-spicy-cpu-icon {
-  width: 1.2em;
-  height: 1.2em;
-  margin-left: 0.3rem;
+	width: 1.2em;
+	height: 1.2em;
+	margin-left: 0.3rem;
 }
 
 .immich-storage-label {
-  display: flex;
-  justify-content: space-between;
-  margin: 1rem 0 0.4rem;
-  color: var(--color-text-subdue);
-  font-size: var(--font-size-tiny);
+	display: flex;
+	justify-content: space-between;
+	margin: 1rem 0 0.4rem;
+	color: var(--color-text-subdue);
+	font-size: var(--font-size-tiny);
 }
 
 .monitor-site {
-  --access-icon: url("/assets/icons/status/x.svg");
-  --access-color: var(--color-negative);
-  --access-tooltip: "Admin-only page.";
+	--access-icon: url("/assets/icons/status/x.svg");
+	--access-color: var(--color-negative);
+	--access-tooltip: "Admin-only page.";
 }
 
 .monitor-site:has(
-  a:is(
-    [href^="https://jellyfin."],
-    [href^="https://immich."],
-    [href^="https://immich-tools."],
-    [href^="https://seerr."],
-    [href^="https://anonymous-overflow."],
-    [href^="https://breezewiki."],
-    [href^="https://rimgo."],
-    [href^="https://vaultwarden."]:not([href$="/admin"]),
-    [href^="https://gotify."],
-    [href^="https://authentik."],
-    [href^="https://copyparty."],
-    [href^="https://excalidash."],
-    [href^="https://chartdb."],
-    [href^="https://penpot."],
-    [href^="https://metamcp."],
-    [href^="https://chat."],
-    [href^="https://speedtest."],
-    [href^="https://beszel."],
-    [href^="https://shelfmark."],
-    [href^="https://ttrss."]
-  )
+	a:is(
+			[href^="https://jellyfin."],
+			[href^="https://immich."],
+			[href^="https://immich-tools."],
+			[href^="https://seerr."],
+			[href^="https://anonymous-overflow."],
+			[href^="https://breezewiki."],
+			[href^="https://rimgo."],
+			[href^="https://vaultwarden."]:not([href$="/admin"]),
+			[href^="https://gotify."],
+			[href^="https://authentik."],
+			[href^="https://copyparty."],
+			[href^="https://excalidash."],
+			[href^="https://chartdb."],
+			[href^="https://penpot."],
+			[href^="https://speedtest."],
+			[href^="https://beszel."],
+			[href^="https://shelfmark."],
+			[href^="https://ttrss."]
+		)
 ) {
-  --access-icon: url("/assets/icons/status/check.svg");
-  --access-color: var(--color-positive);
-  --access-tooltip: "User access allowed.";
+	--access-icon: url("/assets/icons/status/check.svg");
+	--access-color: var(--color-positive);
+	--access-tooltip: "User access allowed.";
 }
 
 .monitor-site:has(
-  a:is(
-    [href^="https://atuin."],
-    [href^="https://firefox-sync."],
-    [href^="https://pds."],
-    [href^="https://knot."],
-    [href^="https://spindle."],
-    [href^="https://hold."],
-    [href^="https://ncps."],
-    [href^="https://multi-scrobbler."]
-  )
+	a:is(
+			[href^="https://atuin."],
+			[href^="https://firefox-sync."],
+			[href^="https://pds."],
+			[href^="https://knot."],
+			[href^="https://spindle."],
+			[href^="https://hold."],
+			[href^="https://ncps."],
+			[href^="https://multi-scrobbler."]
+		)
 ) {
-  --access-icon: url("/assets/icons/status/warning.svg");
-  --access-color: hsl(34, 95%, 55%);
-  --access-tooltip: "Ask for invite.";
+	--access-icon: url("/assets/icons/status/warning.svg");
+	--access-color: hsl(34, 95%, 55%);
+	--access-tooltip: "Ask for invite.";
 }
 
 .monitor-site:has(a[href^="https://hold-versity."]) {
-  --access-tooltip: "Requires Hold access.";
+	--access-tooltip: "Requires Hold access.";
 }
 
 .monitor-site {
-  --service-tooltip: "";
-  --tooltip-gap: 0.8rem;
-  --tooltip-arrow-size: 10px;
-  --tooltip-arrow-overlap: 5px;
-  --tooltip-row-offset: 0rem;
-  --tooltip-extra-lower-offset: 0rem;
-  --service-icon-visual-offset: -0.1rem;
-  --service-tooltip-left: 1.6rem;
-  --service-tooltip-translate-x: -50%;
-  --service-tooltip-arrow-translate-x: -50%;
-  --tooltip-arrow-left: var(--service-tooltip-left);
-  --tooltip-arrow-right: auto;
-  --tooltip-arrow-bottom: calc(
-    100% + var(--tooltip-gap) - var(--tooltip-arrow-overlap) - var(--service-icon-visual-offset) -
-      var(--tooltip-row-offset) - var(--tooltip-extra-lower-offset)
-  );
-  --tooltip-arrow-translate-x: -50%;
-  --access-tooltip-anchor-right: 3.8rem;
-  --access-tooltip-anchor-left: calc(100% - var(--access-tooltip-anchor-right));
-  --access-tooltip-translate-x: -50%;
-  --access-tooltip-arrow-translate-x: -50%;
-  position: relative;
+	--service-tooltip: "";
+	--tooltip-gap: 0.8rem;
+	--tooltip-arrow-size: 10px;
+	--tooltip-arrow-overlap: 5px;
+	--tooltip-row-offset: 0rem;
+	--tooltip-extra-lower-offset: 0rem;
+	--service-icon-visual-offset: -0.1rem;
+	--service-tooltip-left: 1.6rem;
+	--service-tooltip-translate-x: -50%;
+	--service-tooltip-arrow-translate-x: -50%;
+	--tooltip-arrow-left: var(--service-tooltip-left);
+	--tooltip-arrow-right: auto;
+	--tooltip-arrow-bottom: calc(
+		100% +
+		var(--tooltip-gap) -
+		var(--tooltip-arrow-overlap) -
+		var(--service-icon-visual-offset) -
+		var(--tooltip-row-offset) -
+		var(--tooltip-extra-lower-offset)
+	);
+	--tooltip-arrow-translate-x: -50%;
+	--access-tooltip-anchor-right: 3.8rem;
+	--access-tooltip-anchor-left: calc(100% - var(--access-tooltip-anchor-right));
+	--access-tooltip-translate-x: -50%;
+	--access-tooltip-arrow-translate-x: -50%;
+	position: relative;
 }
 
 .dynamic-columns > .monitor-site {
-  --service-tooltip-left: calc(var(--widget-content-horizontal-padding) + 1.6rem);
+	--service-tooltip-left: calc(
+		var(--widget-content-horizontal-padding) +
+		1.6rem
+	);
 }
 
 .dynamic-columns > .monitor-site:first-child {
-  --service-tooltip-left: 1.6rem;
+	--service-tooltip-left: 1.6rem;
 }
 
 @container widget (max-width: 599px) {
-  .dynamic-columns > .monitor-site {
-    --service-tooltip-left: 1.6rem;
-  }
+	.dynamic-columns > .monitor-site {
+		--service-tooltip-left: 1.6rem;
+	}
 
-  .dynamic-columns.list-with-separator > .monitor-site:not(:first-child) {
-    --tooltip-row-offset: var(--list-half-gap);
-  }
+	.dynamic-columns.list-with-separator > .monitor-site:not(:first-child) {
+		--tooltip-row-offset: var(--list-half-gap);
+	}
 }
 
 @container widget (max-width: 599px) {
-  .monitor-site {
-    --tooltip-widget-edge-offset: var(
-      --widget-content-horizontal-padding,
-      var(--content-bounds-padding, 0.8rem)
-    );
-    --service-tooltip-translate-x: max(
-      -50%,
-      calc(-1 * var(--service-tooltip-left) - var(--tooltip-widget-edge-offset))
-    );
-    --access-tooltip-translate-x: min(
-      -50%,
-      calc(-100% + var(--access-tooltip-anchor-right) + var(--tooltip-widget-edge-offset))
-    );
-  }
+	.monitor-site {
+		--tooltip-widget-edge-offset: var(
+			--widget-content-horizontal-padding,
+			var(--content-bounds-padding, 0.8rem)
+		);
+		--service-tooltip-translate-x: max(
+			-50%,
+			calc(-1 * var(--service-tooltip-left) - var(--tooltip-widget-edge-offset))
+		);
+		--access-tooltip-translate-x: min(
+			-50%,
+			calc(
+				-100% +
+				var(--access-tooltip-anchor-right) +
+				var(--tooltip-widget-edge-offset)
+			)
+		);
+	}
 }
 
 @container widget (min-width: 600px) and (max-width: 849px) {
-  .dynamic-columns > .monitor-site:nth-child(2n + 1) {
-    --service-tooltip-left: 1.6rem;
-  }
+	.dynamic-columns > .monitor-site:nth-child(2n + 1) {
+		--service-tooltip-left: 1.6rem;
+	}
 }
 
 @container widget (min-width: 850px) and (max-width: 1249px) {
-  .dynamic-columns > .monitor-site:nth-child(3n + 1) {
-    --service-tooltip-left: 1.6rem;
-  }
+	.dynamic-columns > .monitor-site:nth-child(3n + 1) {
+		--service-tooltip-left: 1.6rem;
+	}
 }
 
 @container widget (min-width: 1250px) and (max-width: 1499px) {
-  .dynamic-columns > .monitor-site:nth-child(4n + 1) {
-    --service-tooltip-left: 1.6rem;
-  }
+	.dynamic-columns > .monitor-site:nth-child(4n + 1) {
+		--service-tooltip-left: 1.6rem;
+	}
 }
 
 @container widget (min-width: 1500px) {
-  .dynamic-columns > .monitor-site:nth-child(5n + 1) {
-    --service-tooltip-left: 1.6rem;
-  }
+	.dynamic-columns > .monitor-site:nth-child(5n + 1) {
+		--service-tooltip-left: 1.6rem;
+	}
 }
 
 .monitor-site:has(a[href^="https://jellyfin."]) {
-  --service-tooltip: "Media library for movies, shows, music, and other collections.";
+	--service-tooltip: "Media library for movies, shows, music, and other collections.";
 }
 
 .monitor-site:has(a[href^="https://immich."]) {
-  --service-tooltip: "Photo and video library.";
+	--service-tooltip: "Photo and video library.";
 }
 
 .monitor-site:has(a[href^="https://immich-tools."]) {
-  --service-tooltip: "Bulk tools for organizing Immich people, albums, locations, and metadata.";
+	--service-tooltip: "Bulk tools for organizing Immich people, albums, locations, and metadata.";
 }
 
 .monitor-site:has(a[href^="https://seerr."]) {
-  --service-tooltip: "Media discovery and requests for movies and TV shows.";
+	--service-tooltip: "Media discovery and requests for movies and TV shows.";
 }
 
 .monitor-site:has(a[href^="https://shelfmark."]) {
-  --service-tooltip: "Book requests for ebooks and audiobooks.";
+	--service-tooltip: "Book requests for ebooks and audiobooks.";
 }
 
 .monitor-site:has(a[href^="https://anonymous-overflow."]) {
-  --service-tooltip: "Privacy-friendly Stack Overflow viewer.";
+	--service-tooltip: "Privacy-friendly Stack Overflow viewer.";
 }
 
 .monitor-site:has(a[href^="https://breezewiki."]) {
-  --service-tooltip: "Cleaner Fandom wiki viewer with reduced tracking.";
+	--service-tooltip: "Cleaner Fandom wiki viewer with reduced tracking.";
 }
 
 .monitor-site:has(a[href^="https://rimgo."]) {
-  --service-tooltip: "Privacy-friendly alternative frontend for Imgur.";
+	--service-tooltip: "Privacy-friendly alternative frontend for Imgur.";
 }
 
 .monitor-site:has(a[href^="https://atuin."]) {
-  --service-tooltip: "Encrypted shell history sync with searchable command history.";
+	--service-tooltip: "Encrypted shell history sync with searchable command history.";
 }
 
 .monitor-site:has(a[href^="https://firefox-sync."]) {
-  --service-tooltip: "Firefox browser sync for bookmarks, tabs, history, and profile data.";
+	--service-tooltip: "Firefox browser sync for bookmarks, tabs, history, and profile data.";
 }
 
 .monitor-site:has(a[href^="https://vaultwarden."]:not([href$="/admin"])) {
-  --service-tooltip: "Bitwarden-compatible password vault.";
+	--service-tooltip: "Bitwarden-compatible password vault.";
 }
 
 .monitor-site:has(a[href^="https://authentik."]) {
-  --service-tooltip: "Single sign-on, authentication flows, and access control.";
+	--service-tooltip: "Single sign-on, authentication flows, and access control.";
 }
 
 .monitor-site:has(a[href^="https://ttrss."]) {
-  --service-tooltip: "RSS feed reader.";
+	--service-tooltip: "RSS feed reader.";
 }
 
 .monitor-site:has(a[href^="https://pds."]) {
-  --service-tooltip: "AT Protocol personal data server.";
+	--service-tooltip: "AT Protocol personal data server.";
 }
 
 .monitor-site:has(a[href^="https://knot."]) {
-  --service-tooltip: "Tangled Git repository hosting server.";
+	--service-tooltip: "Tangled Git repository hosting server.";
 }
 
 .monitor-site:has(a[href^="https://spindle."]) {
-  --service-tooltip: "Tangled CI runner for repository pipelines.";
+	--service-tooltip: "Tangled CI runner for repository pipelines.";
 }
 
 .monitor-site:has(a[href^="https://hold."]) {
-  --service-tooltip: "Blob storage service for ATCR container image layers.";
+	--service-tooltip: "Blob storage service for ATCR container image layers.";
 }
 
 .monitor-site:has(a[href^="https://hold-versity."]) {
-  --service-tooltip: "S3-compatible object storage gateway backed by the local filesystem.";
+	--service-tooltip: "S3-compatible object storage gateway backed by the local filesystem.";
 }
 
 .monitor-site:has(a[href^="https://copyparty."]) {
-  --service-tooltip: "Web file browser for uploads, downloads, and sharing.";
+	--service-tooltip: "Web file browser for uploads, downloads, and sharing.";
 }
 
 .monitor-site:has(a[href^="https://chartdb."]) {
-  --service-tooltip: "Create, edit, and share database schema diagrams.";
+	--service-tooltip: "Create, edit, and share database schema diagrams.";
 }
 
 .monitor-site:has(a[href^="https://penpot."]) {
-  --service-tooltip: "Collaborative interface design and prototyping.";
-}
-
-.monitor-site:has(a[href^="https://metamcp."]) {
-  --service-tooltip: "MCP server aggregation, routing, and management.";
+	--service-tooltip: "Collaborative interface design and prototyping.";
 }
 
 .monitor-site:has(a[href^="https://excalidash."]) {
-  --service-tooltip: "Collaborative virtual whiteboard for diagrams and sketches.";
-}
-
-.monitor-site:has(a[href^="https://chat."]) {
-  --service-tooltip: "Chat interface for hosted open AI models.";
+	--service-tooltip: "Collaborative virtual whiteboard for diagrams and sketches.";
 }
 
 .monitor-site:has(a[href^="https://speedtest."]) {
-  --service-tooltip: "Browser-based network speed test.";
+	--service-tooltip: "Browser-based network speed test.";
 }
 
 .monitor-site:has(a[href^="https://beszel."]) {
-  --service-tooltip: "Server metrics, uptime, and alerts.";
+	--service-tooltip: "Server metrics, uptime, and alerts.";
 }
 
 .monitor-site:has(a[href^="https://gotify."]) {
-  --service-tooltip: "Push notification inbox for alerts from connected apps.";
+	--service-tooltip: "Push notification inbox for alerts from connected apps.";
 }
 
 .monitor-site:has(a[href^="https://apprise."]) {
-  --service-tooltip: "Notifications routed through many supported apps.";
+	--service-tooltip: "Notifications routed through many supported apps.";
 }
 
 .monitor-site:has(a[href^="https://prowlarr."]) {
-  --service-tooltip: "Search indexers for the Servarr media automation stack.";
+	--service-tooltip: "Search indexers for the Servarr media automation stack.";
 }
 
 .monitor-site:has(a[href^="https://radarr."]) {
-  --service-tooltip: "Movie collection automation.";
+	--service-tooltip: "Movie collection automation.";
 }
 
 .monitor-site:has(a[href^="https://radarr-an."]) {
-  --service-tooltip: "Anime movie collection automation.";
+	--service-tooltip: "Anime movie collection automation.";
 }
 
 .monitor-site:has(a[href^="https://bazarr."]) {
-  --service-tooltip: "Subtitle downloads for Sonarr and Radarr libraries.";
+	--service-tooltip: "Subtitle downloads for Sonarr and Radarr libraries.";
 }
 
 .monitor-site:has(a[href^="https://medialyze."]) {
-  --service-tooltip: "Media library analytics.";
+	--service-tooltip: "Media library analytics.";
 }
 
 .monitor-site:has(a[href^="https://sonarr."]) {
-  --service-tooltip: "TV series collection automation.";
+	--service-tooltip: "TV series collection automation.";
 }
 
 .monitor-site:has(a[href^="https://sonarr-an."]) {
-  --service-tooltip: "Anime series collection.";
+	--service-tooltip: "Anime series collection.";
 }
 
 .monitor-site:has(a[href^="https://tracearr."]) {
-  --service-tooltip: "Playback analytics for Jellyfin.";
+	--service-tooltip: "Playback analytics for Jellyfin.";
 }
 
 .monitor-site:has(a[href^="https://multi-scrobbler."]) {
-  --service-tooltip: "Scrobbles Spotify and Jellyfin plays to multiple clients.";
+	--service-tooltip: "Scrobbles Spotify and Jellyfin plays to multiple clients.";
 }
 
 .monitor-site:has(a[href^="https://fileflows."]) {
-  --service-tooltip: "Automated media file conversion, remuxing, and cleanup.";
+	--service-tooltip: "Automated media file conversion, remuxing, and cleanup.";
 }
 
 .monitor-site:has(a[href^="https://profilarr."]) {
-  --service-tooltip: "Radarr and Sonarr profiles, custom formats, and quality rules.";
+	--service-tooltip: "Radarr and Sonarr profiles, custom formats, and quality rules.";
 }
 
 .monitor-site:has(a[href^="https://qui."]:not([href^="https://qui-sync."])) {
-  --service-tooltip: "Qbittorrent web ui for multiple instances, workflows, and cross-seeding.";
+	--service-tooltip: "Qbittorrent web ui for multiple instances, workflows, and cross-seeding.";
 }
 
 .monitor-site:has(a[href^="https://qui-sync."]) {
-  --service-tooltip: "TRaSH Guides automation sync for Qui.";
+	--service-tooltip: "TRaSH Guides automation sync for Qui.";
 }
 
 .monitor-site:has(a[href^="https://qbittorrent."]) {
-  --service-tooltip: "Torrent downloads.";
+	--service-tooltip: "Torrent downloads.";
 }
 
 .monitor-site:has(a[href^="https://sabnzbd."]) {
-  --service-tooltip: "Usenet downloads for media files.";
+	--service-tooltip: "Usenet downloads for media files.";
 }
 
 .monitor-site:has(a[href^="https://dockhand."]) {
-  --service-tooltip: "Docker containers, Compose stacks, and environments.";
+	--service-tooltip: "Docker containers, Compose stacks, and environments.";
 }
 
 .monitor-site:has(a[href^="https://cloudbeaver."]) {
-  --service-tooltip: "Database browsing and administration.";
+	--service-tooltip: "Database browsing and administration.";
 }
 
 .monitor-site:has(a[href^="https://traefik."]) {
-  --service-tooltip: "Web traffic routing and load balancing.";
+	--service-tooltip: "Web traffic routing and load balancing.";
 }
 
 .monitor-site:has(
-  a:is([href^="https://crowdsec."], [href^="https://app.crowdsec.net/security-engines"])
+	a:is(
+			[href^="https://crowdsec."],
+			[href^="https://app.crowdsec.net/security-engines"]
+		)
 ) {
-  --service-tooltip: "CrowdSec security engine activity and enrolled machines.";
+	--service-tooltip: "CrowdSec security engine activity and enrolled machines.";
 }
 
 .monitor-site:has(a[href^="https://vaultwarden."][href$="/admin"]) {
-  --service-tooltip: "Vaultwarden password vault administration.";
+	--service-tooltip: "Vaultwarden password vault administration.";
 }
 
 .monitor-site:has(a[href^="https://ncps."]) {
-  --service-tooltip: "Nix binary cache proxy.";
+	--service-tooltip: "Nix binary cache proxy.";
 }
 
 .monitor-site .monitor-site-icon {
-  cursor: help;
+	cursor: help;
 }
 
 @keyframes monitorTooltipArrowEntrance {
-  from {
-    opacity: 0;
-    transform: translate(var(--tooltip-arrow-translate-x), 0.8rem) rotate(-135deg);
-  }
+	from {
+		opacity: 0;
+		transform: translate(var(--tooltip-arrow-translate-x), 0.8rem)
+			rotate(-135deg);
+	}
 }
 
 @keyframes monitorTooltipServiceEntrance {
-  from {
-    opacity: 0;
-    transform: translate(var(--service-tooltip-translate-x), 0.8rem);
-  }
+	from {
+		opacity: 0;
+		transform: translate(var(--service-tooltip-translate-x), 0.8rem);
+	}
 }
 
 @keyframes monitorTooltipAccessEntrance {
-  from {
-    opacity: 0;
-    transform: translate(var(--access-tooltip-translate-x), 0.8rem);
-  }
+	from {
+		opacity: 0;
+		transform: translate(var(--access-tooltip-translate-x), 0.8rem);
+	}
 }
 
 .monitor-site::before {
-  content: "";
-  position: absolute;
-  left: var(--tooltip-arrow-left);
-  right: var(--tooltip-arrow-right);
-  bottom: var(--tooltip-arrow-bottom);
-  z-index: 21;
-  width: var(--tooltip-arrow-size);
-  height: var(--tooltip-arrow-size);
-  border-top: 1px solid var(--color-popover-border);
-  border-left: 1px solid var(--color-popover-border);
-  border-top-left-radius: 2px;
-  background: var(--color-popover-background);
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(var(--tooltip-arrow-translate-x), 0.8rem) rotate(-135deg);
+	content: "";
+	position: absolute;
+	left: var(--tooltip-arrow-left);
+	right: var(--tooltip-arrow-right);
+	bottom: var(--tooltip-arrow-bottom);
+	z-index: 21;
+	width: var(--tooltip-arrow-size);
+	height: var(--tooltip-arrow-size);
+	border-top: 1px solid var(--color-popover-border);
+	border-left: 1px solid var(--color-popover-border);
+	border-top-left-radius: 2px;
+	background: var(--color-popover-background);
+	opacity: 0;
+	pointer-events: none;
+	transform: translate(var(--tooltip-arrow-translate-x), 0.8rem) rotate(-135deg);
 }
 
 .monitor-site::after {
-  content: var(--service-tooltip);
-  position: absolute;
-  left: var(--service-tooltip-left);
-  right: auto;
-  bottom: calc(
-    100% + var(--tooltip-gap) - var(--tooltip-row-offset) - var(--tooltip-extra-lower-offset)
-  );
-  z-index: 20;
-  width: max-content;
-  max-width: min(
-    26rem,
-    calc(100vw - var(--content-bounds-padding, 0.8rem) - var(--content-bounds-padding, 0.8rem))
-  );
-  padding: 0.6rem 0.8rem;
-  border: 1px solid var(--color-popover-border);
-  border-radius: var(--border-radius);
-  background: var(--color-popover-background);
-  color: var(--color-text-highlight);
-  font-size: 1.2rem;
-  line-height: 1.35;
-  box-shadow: 0 0.8rem 2rem hsl(0 0% 0% / 0.25);
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(var(--service-tooltip-translate-x), 0.8rem);
+	content: var(--service-tooltip);
+	position: absolute;
+	left: var(--service-tooltip-left);
+	right: auto;
+	bottom: calc(
+		100% +
+		var(--tooltip-gap) -
+		var(--tooltip-row-offset) -
+		var(--tooltip-extra-lower-offset)
+	);
+	z-index: 20;
+	width: max-content;
+	max-width: min(
+		26rem,
+		calc(
+			100vw -
+			var(--content-bounds-padding, 0.8rem) -
+			var(--content-bounds-padding, 0.8rem)
+		)
+	);
+	padding: 0.6rem 0.8rem;
+	border: 1px solid var(--color-popover-border);
+	border-radius: var(--border-radius);
+	background: var(--color-popover-background);
+	color: var(--color-text-highlight);
+	font-size: 1.2rem;
+	line-height: 1.35;
+	box-shadow: 0 0.8rem 2rem hsl(0 0% 0% / 0.25);
+	opacity: 0;
+	pointer-events: none;
+	transform: translate(var(--service-tooltip-translate-x), 0.8rem);
 }
 
 .monitor-site:has(.monitor-site-icon:hover)::before {
-  --tooltip-arrow-left: var(--service-tooltip-left);
-  --tooltip-arrow-right: auto;
-  --tooltip-arrow-translate-x: var(--service-tooltip-arrow-translate-x);
-  opacity: 1;
-  transform: translate(var(--tooltip-arrow-translate-x), 0) rotate(-135deg);
-  animation: monitorTooltipArrowEntrance 0.3s backwards cubic-bezier(0.16, 1, 0.3, 1);
+	--tooltip-arrow-left: var(--service-tooltip-left);
+	--tooltip-arrow-right: auto;
+	--tooltip-arrow-translate-x: var(--service-tooltip-arrow-translate-x);
+	opacity: 1;
+	transform: translate(var(--tooltip-arrow-translate-x), 0) rotate(-135deg);
+	animation: monitorTooltipArrowEntrance 0.3s backwards
+		cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .monitor-site:has(.monitor-site-icon:hover)::after {
-  opacity: 1;
-  transform: translate(var(--service-tooltip-translate-x), 0);
-  animation: monitorTooltipServiceEntrance 0.3s backwards cubic-bezier(0.16, 1, 0.3, 1);
+	opacity: 1;
+	transform: translate(var(--service-tooltip-translate-x), 0);
+	animation: monitorTooltipServiceEntrance 0.3s backwards
+		cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .monitor-site .monitor-site-status-icon {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  width: auto;
-  position: relative;
-  pointer-events: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.8rem;
+	width: auto;
+	position: relative;
+	pointer-events: none;
 }
 
 .monitor-site .monitor-site-status-icon::before {
-  content: "";
-  width: 2rem;
-  height: 2rem;
-  flex: 0 0 2rem;
-  background: var(--access-color);
-  opacity: 0.6;
-  pointer-events: auto;
-  mask: var(--access-icon) center / contain no-repeat;
-  -webkit-mask: var(--access-icon) center / contain no-repeat;
+	content: "";
+	width: 2rem;
+	height: 2rem;
+	flex: 0 0 2rem;
+	background: var(--access-color);
+	opacity: 0.6;
+	pointer-events: auto;
+	mask: var(--access-icon) center / contain no-repeat;
+	-webkit-mask: var(--access-icon) center / contain no-repeat;
 }
 
 .monitor-site .monitor-site-status-icon svg {
-  width: 2rem;
-  height: 2rem;
-  flex: 0 0 2rem;
-  pointer-events: none;
+	width: 2rem;
+	height: 2rem;
+	flex: 0 0 2rem;
+	pointer-events: none;
 }
 
 .monitor-site:has(.monitor-site-status-icon:hover) {
-  --tooltip-extra-lower-offset: 1rem;
+	--tooltip-extra-lower-offset: 1rem;
 }
 
 .monitor-site:has(.monitor-site-status-icon:hover)::after {
-  content: var(--access-tooltip);
-  left: var(--access-tooltip-anchor-left);
-  right: auto;
-  max-width: min(
-    22rem,
-    calc(100vw - var(--content-bounds-padding, 0.8rem) - var(--content-bounds-padding, 0.8rem))
-  );
-  opacity: 1;
-  transform: translate(var(--access-tooltip-translate-x), 0);
-  animation: monitorTooltipAccessEntrance 0.3s backwards cubic-bezier(0.16, 1, 0.3, 1);
+	content: var(--access-tooltip);
+	left: var(--access-tooltip-anchor-left);
+	right: auto;
+	max-width: min(
+		22rem,
+		calc(
+			100vw -
+			var(--content-bounds-padding, 0.8rem) -
+			var(--content-bounds-padding, 0.8rem)
+		)
+	);
+	opacity: 1;
+	transform: translate(var(--access-tooltip-translate-x), 0);
+	animation: monitorTooltipAccessEntrance 0.3s backwards
+		cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .monitor-site:has(.monitor-site-status-icon:hover)::before {
-  --service-icon-visual-offset: 0rem;
-  --tooltip-arrow-left: var(--access-tooltip-anchor-left);
-  --tooltip-arrow-right: auto;
-  --tooltip-arrow-translate-x: var(--access-tooltip-arrow-translate-x);
-  opacity: 1;
-  transform: translate(var(--tooltip-arrow-translate-x), 0) rotate(-135deg);
-  animation: monitorTooltipArrowEntrance 0.3s backwards cubic-bezier(0.16, 1, 0.3, 1);
+	--service-icon-visual-offset: 0rem;
+	--tooltip-arrow-left: var(--access-tooltip-anchor-left);
+	--tooltip-arrow-right: auto;
+	--tooltip-arrow-translate-x: var(--access-tooltip-arrow-translate-x);
+	opacity: 1;
+	transform: translate(var(--tooltip-arrow-translate-x), 0) rotate(-135deg);
+	animation: monitorTooltipArrowEntrance 0.3s backwards
+		cubic-bezier(0.16, 1, 0.3, 1);
 }

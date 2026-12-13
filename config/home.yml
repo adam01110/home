@@ -134,12 +134,6 @@
           cache: 8m
           title: Other
           sites:
-            - title: MetaMCP
-              url: https://metamcp.${GROUND_DOMAIN}
-              icon: /assets/icons/metamcp.png
-            - title: Open WebUI
-              url: https://chat.${GROUND_DOMAIN}
-              icon: /assets/icons/openwebui.svg
             - title: Vaultwarden
               url: https://vaultwarden.${GROUND_DOMAIN}
               icon: /assets/icons/vaultwarden.svg
