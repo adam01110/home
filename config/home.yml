@@ -319,11 +319,6 @@
               description: Creates the S3 bucket used by Hold.
               icon: /assets/icons/versity.svg?completed
               hide: false
-            atuin-ai-1:
-              name: Atuin AI
-              description: Provides AI-assisted shell history search for Atuin.
-              icon: /assets/icons/atuin.svg
-              hide: false
             beszel-agent-1:
               name: Beszel agent
               description: Collects host and container metrics for Beszel.
