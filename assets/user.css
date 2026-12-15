@@ -493,10 +493,6 @@ body:has(.docker-container > .shrink-0:first-child.popover-active)
 	--service-tooltip: "Subtitle downloads for Sonarr and Radarr libraries.";
 }
 
-.monitor-site:has(a[href^="https://medialyze."]) {
-	--service-tooltip: "Media library analytics.";
-}
-
 .monitor-site:has(a[href^="https://sonarr."]) {
 	--service-tooltip: "TV series collection automation.";
 }

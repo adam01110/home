@@ -52,12 +52,6 @@
             - title: Tracearr
               url: https://tracearr.${GROUND_DOMAIN}
               icon: /assets/icons/tracearr.svg
-            - title: MediaLyze
-              url: https://medialyze.${GROUND_DOMAIN}
-              icon: /assets/icons/medialyze.svg
-              basic-auth:
-                username: glance
-                password: ${AUTHENTIK_PASSWORD}
             - title: Multi-Scrobbler
               url: https://multi-scrobbler.${GROUND_DOMAIN}
               icon: /assets/icons/multi-scrobbler.svg
